@@ -1,0 +1,84 @@
+.treeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 600px;
+  padding: 3rem;
+  width: max-content;
+  min-width: 100%;
+}
+
+.treeLevel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.parentsContainer {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.childrenContainer {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0;
+  position: relative;
+}
+
+/* Vertical connecting lines */
+.verticalLineToParents {
+  width: 2px;
+  height: 30px;
+  background-color: #9d8b6f;
+  margin: 0;
+}
+
+.verticalLineToChildren {
+  width: 2px;
+  height: 30px;
+  background-color: #9d8b6f;
+  margin: 0;
+}
+
+/* Horizontal connecting line between siblings */
+.parentsContainer::before {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background-color: #9d8b6f;
+  left: 50%;
+  right: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: calc(100% - 150px);
+}
+
+.parentsContainer:has(> *:nth-child(2))::before {
+  left: 0;
+  right: 0;
+  transform: none;
+  width: 100%;
+}
+
+.childrenContainer::before {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background-color: #9d8b6f;
+  left: 50%;
+  right: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: calc(100% - 150px);
+}
+
+.childrenContainer:has(> *:nth-child(2))::before {
+  left: 0;
+  right: 0;
+  transform: none;
+  width: 100%;
+}

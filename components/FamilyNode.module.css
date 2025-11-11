@@ -1,0 +1,83 @@
+.nodeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.nodeCard {
+  width: 300px;
+  background-color: #faf8f3;
+  border: 2px solid #c9b99d;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(90, 74, 58, 0.1);
+}
+
+.parentConnection,
+.childConnection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* When no parents exist, show button with vertical line above node */
+.parentConnection {
+  margin-bottom: -10px;
+}
+
+/* When parents exist, hide the connection and position button to the right */
+.parentConnection.hasParents {
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%);
+  margin-bottom: 0;
+}
+
+.parentConnection.hasParents .verticalLine {
+  display: none;
+}
+
+/* When no children exist, show button with vertical line below node */
+.childConnection {
+  margin-top: -10px;
+}
+
+/* When children exist, keep button below the node with line underneath */
+.childConnection.hasChildren {
+  margin-top: 10px;
+  flex-direction: column;
+}
+
+.verticalLine {
+  width: 2px;
+  height: 40px;
+  background-color: #9d8b6f;
+}
+
+.relationshipLine {
+  width: 2px;
+  height: 100%;
+  background-color: #9d8b6f;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.addButton {
+  box-shadow: 0 2px 8px rgba(90, 74, 58, 0.2);
+  z-index: 3;
+}
+
+.childConnection:not(.hasChildren) .addButton {
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+
+.addButton:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}

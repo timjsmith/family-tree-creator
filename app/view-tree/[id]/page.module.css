@@ -1,0 +1,73 @@
+.treeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  padding: 2rem;
+  width: 100%;
+}
+
+.treeLevel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.nodeCard {
+  width: 300px;
+  background-color: white;
+  border: 2px solid #dee2e6;
+  z-index: 2;
+  position: relative;
+}
+
+.parentsContainer {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+  justify-content: center;
+}
+
+.childrenContainer {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  position: relative;
+  justify-content: center;
+}
+
+/* Vertical connecting lines */
+.verticalLineDown {
+  width: 2px;
+  height: 30px;
+  background-color: #4c6ef5;
+  margin: 0;
+}
+
+.verticalLineUp {
+  width: 2px;
+  height: 30px;
+  background-color: #4c6ef5;
+  margin: 0;
+}
+
+/* Horizontal connecting lines between siblings */
+.horizontalLine {
+  position: absolute;
+  height: 2px;
+  background-color: #4c6ef5;
+  top: -30px;
+  left: 0;
+  right: 0;
+}
+
+.parentsContainer .horizontalLine {
+  top: auto;
+  bottom: -1rem;
+}
+
+.childrenContainer .horizontalLine {
+  top: -1rem;
+}
